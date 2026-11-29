@@ -35,7 +35,7 @@ class OrganizationScopeTests(unittest.TestCase):
 
     def test_all_organization_repositories_are_classified(self) -> None:
         scope = self._validate()
-        self.assertEqual(len(scope["repositories"]), 35)
+        self.assertEqual(len(scope["repositories"]), 36)
         self.assertEqual(
             sum(row["classification"] == "catalog" for row in scope["repositories"]),
             21,
@@ -61,6 +61,7 @@ class OrganizationScopeTests(unittest.TestCase):
                 "fotoatelier",
                 "gegner",
                 "hoerbuchfabrik",
+                "nabu",
                 "nixer",
                 "recovery-evidence-authority",
             },
@@ -110,7 +111,7 @@ class OrganizationScopeTests(unittest.TestCase):
             }
             for row in scope["repositories"]
         ]
-        self.assertEqual(validate_github_inventory(scope, inventory), 35)
+        self.assertEqual(validate_github_inventory(scope, inventory), 36)
 
     def test_public_github_drift_fails_closed(self) -> None:
         scope = load_scope(ROOT)
@@ -160,7 +161,7 @@ class OrganizationScopeTests(unittest.TestCase):
             for row in scope["repositories"]
             if row["classification"] not in {"archived_reference", "archived_excluded"}
         ]
-        self.assertEqual(validate_github_inventory(scope, inventory), 35)
+        self.assertEqual(validate_github_inventory(scope, inventory), 36)
 
     def test_unclassified_github_repository_fails_closed(self) -> None:
         scope = load_scope(ROOT)

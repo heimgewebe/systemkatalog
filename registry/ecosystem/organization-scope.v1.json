@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_organization_scope",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-29",
   "source": {
     "provider": "github",
     "organization": "heimgewebe",
-    "observedAt": "2026-11-22T12:40:39Z",
+    "observedAt": "2026-11-29T14:18:48Z",
     "selection": {
       "archived": "include",
       "fork": false
     },
-    "repositoryCount": 35
+    "repositoryCount": 36
   },
   "repositories": [
     {
@@ -204,6 +204,14 @@
       "classification": "catalog",
       "node": "repo:metarepo",
       "reason": "Fleet membership, canonical shared contracts and repository templates"
+    },
+    {
+      "name": "nabu",
+      "repository": "heimgewebe/nabu",
+      "visibility": "public",
+      "classification": "excluded",
+      "node": null,
+      "reason": "Personal voice and AI assistant in Heimgewebe. Organization inventory only; no Systemkatalog system admission or truth authority until its repository and runtime boundaries are explicitly reviewed."
     },
     {
       "name": "nixer",
