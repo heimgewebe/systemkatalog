@@ -85,7 +85,7 @@ Explizit ohne aktive Fleet-Mitgliedschaft:
 
 ## Organisationsumfang
 
-Der GitHub-Snapshot umfasst 35 nicht geforkte Repositories. Davon sind 21 aktive Katalogsysteme, 6 archivierte Referenzen und 8 begründet ausgeschlossen.
+Der GitHub-Snapshot umfasst 36 nicht geforkte Repositories. Davon sind 21 aktive Katalogsysteme, 6 archivierte Referenzen und 9 begründet ausgeschlossen.
 
 Archivierte Referenzen ohne aktive Betriebsautorität:
 
@@ -104,6 +104,7 @@ Begründete Ausschlüsse:
 - `heimgewebe/fotoatelier` (`private`) — Private photo studio application for FOTOLABOR with off-machine backup on heim-pc. Not yet admitted as a Systemkatalog system; exclusion records complete GitHub organization scope without granting catalog authority pending explicit component admission and truth-owner modeling.
 - `heimgewebe/gegner` (`public`) — Minimal same-thread countercheck surface. It is not a reviewer, evidence source, decision authority or execution authority; inclusion in GitHub organization scope does not grant Systemkatalog admission.
 - `heimgewebe/hoerbuchfabrik` (`private`) — Local reproducible audiobook production pipeline (TTS, quality gates, assembly). Not yet admitted as a Systemkatalog system; exclusion records complete GitHub organization scope without granting catalog authority pending explicit component admission and truth-owner modeling.
+- `heimgewebe/nabu` (`public`) — Personal voice and AI assistant in Heimgewebe. Organization inventory only; no Systemkatalog system admission or truth authority until its repository and runtime boundaries are explicitly reviewed.
 - `heimgewebe/nixer` (`public`) — Nix/Nixpkgs/NixOS specialist repository with no Repo, PR, Bureau, Deploy or Service authority; kept excluded from this catalog change pending its own explicit Systemkatalog admission (source: repository README.md).
 - `heimgewebe/recovery-evidence-authority` (`public`) — Independent fail-closed recovery evidence authority for Heim-PC NixOS cutover attestations. Not yet admitted as a Systemkatalog system; exclusion records complete GitHub organization scope without granting catalog authority pending explicit component admission and truth-owner modeling.
 
