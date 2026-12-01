@@ -378,15 +378,15 @@
       "system": "repo:heim-pc",
       "source": {
         "repository": "heimgewebe/heim-pc",
-        "commit": "8a8ba30aec53a732c1dc170f690b61773fc541c5",
+        "commit": "bfb3d71cddda23adb006fb5fd94472d04cd2e5d4",
         "locator": {
           "kind": "file",
           "path": "manifest/operator-entry.v1.json",
-          "contentSha256": "ff2b197f473cac119348c98d30090c3db40bd0acb164f2c649f3739e06141b17"
+          "contentSha256": "2b6ed31a82d2d346d5a1fa98712ab3d4be9916ae14652310d86c89d4a1d055e4"
         },
         "defaultBranch": "main"
       },
-      "reviewedAt": "2026-11-25T21:19:04Z",
+      "reviewedAt": "2026-12-01T20:11:45Z",
       "method": "repository_normative_contract",
       "uncertainty": 0.02
     },
