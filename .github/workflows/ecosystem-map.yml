@@ -99,18 +99,13 @@ jobs:
           permission-contents: read
 
       - name: Read complete Heimgewebe repository inventory
+        id: organization-inventory
         env:
           GH_TOKEN: ${{ steps.organization-token.outputs.token }}
         run: |
           gh repo list heimgewebe --limit 200 \
             --json name,nameWithOwner,isArchived,isFork,visibility \
             > "${RUNNER_TEMP}/heimgewebe-repositories.json"
-
-      - name: Check complete organization scope against GitHub
-        run: |
-          python3 scripts/check_organization_scope.py \
-            --github-inventory "${RUNNER_TEMP}/heimgewebe-repositories.json"
-
 
       - name: Read bound source observations
         if: github.event_name != 'pull_request'
@@ -144,3 +139,10 @@ jobs:
           path: ${{ runner.temp }}/systemkatalog-drift-report.json
           if-no-files-found: error
           retention-days: 7
+
+      # An inventory violation must still fail CI, but must not suppress the drift proposal.
+      - name: Check complete organization scope against GitHub
+        if: ${{ !cancelled() && steps.organization-inventory.outcome == 'success' }}
+        run: |
+          python3 scripts/check_organization_scope.py \
+            --github-inventory "${RUNNER_TEMP}/heimgewebe-repositories.json"

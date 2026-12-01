@@ -47,5 +47,29 @@ class ProvenanceWorkflowContractTests(unittest.TestCase):
                 )
 
 
+    def test_inventory_drift_cannot_prevent_proposal_artifact(self) -> None:
+        text = (ROOT / ".github/workflows/ecosystem-map.yml").read_text(
+            encoding="utf-8"
+        )
+        inventory = text.index("- name: Read complete Heimgewebe repository inventory")
+        observations = text.index("- name: Read bound source observations")
+        drift = text.index("- name: Check proposal-only catalog drift")
+        publish = text.index("- name: Publish proposal-only drift report")
+        scope = text.index("- name: Check complete organization scope against GitHub")
+        self.assertLess(inventory, observations)
+        self.assertLess(observations, drift)
+        self.assertLess(drift, publish)
+        self.assertLess(publish, scope)
+        self.assertIn("id: organization-inventory", text[inventory:observations])
+        self.assertIn("if: always()", text[publish:scope])
+        self.assertIn("steps.catalog-drift.outcome == 'failure'", text[publish:scope])
+        self.assertIn(
+            "if: ${{ !cancelled() && steps.organization-inventory.outcome == 'success' }}",
+            text[scope:],
+        )
+        self.assertIn("scripts/check_organization_scope.py", text[scope:])
+        self.assertNotIn("continue-on-error", text[scope:])
+
+
 if __name__ == "__main__":
     unittest.main()
