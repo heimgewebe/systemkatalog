@@ -101,7 +101,7 @@ class SystemCatalogDriftTests(unittest.TestCase):
             self.assertTrue(cli_report["materialDrift"])
 
     def test_structural_or_unobserved_source_drift_still_fails_check(self) -> None:
-        for drift in ("unclassified", "source_missing", "branch_changed"):
+        for drift in ("source_missing", "branch_changed"):
             with self.subTest(drift=drift):
                 data = matching_observations()
                 if drift == "unclassified":
@@ -129,6 +129,28 @@ class SystemCatalogDriftTests(unittest.TestCase):
                         cwd=ROOT, text=True, capture_output=True, check=False,
                     )
                     self.assertEqual(result.returncode, 2, result.stderr)
+
+    def test_unclassified_new_repository_is_reported_but_does_not_fail_check(self) -> None:
+        data = matching_observations()
+        data["repositories"].append({
+            "nameWithOwner": "heimgewebe/unclassified",
+            "isArchived": False, "isFork": False, "visibility": "public",
+        })
+        report = build_report(ROOT, data)
+        self.assertIn("repository_unclassified", {item["kind"] for item in report["changes"]})
+        with tempfile.TemporaryDirectory() as raw_tmp:
+            path = Path(raw_tmp) / "observations.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable, str(SCRIPTS / "system_catalog_drift.py"),
+                    "--root", str(ROOT),
+                    "--github-observations", str(path),
+                    "--check",
+                ],
+                cwd=ROOT, text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_retired_repositories_absent_from_github_are_not_drift(self) -> None:
         scope = json.loads((ROOT / "registry/ecosystem/organization-scope.v1.json").read_text(encoding="utf-8"))

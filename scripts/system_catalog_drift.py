@@ -197,8 +197,11 @@ def main() -> int:
         args.proposal_output.write_text(json.dumps(report["proposal"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Changed primary documents are review proposals, not automatic proof
     # that historical, semantically verified catalog bindings are wrong.
-    # All structural/inventory/observation failures still block the check.
-    blocking = any(item["kind"] != "primary_source_changed" for item in report["changes"])
+    # A newly created, not yet classified repository is a maintenance note,
+    # not a broken catalog. All other structural/inventory/observation
+    # failures still block the check.
+    non_blocking = {"primary_source_changed", "repository_unclassified"}
+    blocking = any(item["kind"] not in non_blocking for item in report["changes"])
     if args.check and not blocking and report["materialDrift"] and os.getenv("GITHUB_ACTIONS") == "true":
         print(
             f"::warning title=Systemkatalog source review::{report['changeCount']} changed primary source documents require semantic review",

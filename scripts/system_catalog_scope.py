@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -190,10 +191,18 @@ def validate_github_inventory(
         name for name in set(expected) - set(remote) if not expected[name]["archived"]
     )
     unexpected = sorted(set(remote) - set(expected))
-    if missing or unexpected:
+    if missing:
         raise OrganizationScopeError(
             f"GitHub organization scope drift; missing={missing}, "
             f"unexpected={unexpected}"
+        )
+    if unexpected:
+        # A newly created repository is not yet classified. That is a
+        # maintenance note, not a broken catalog: report it without failing
+        # the scheduled run (nabu, familiengewebe kept the job red for days).
+        print(
+            f"warning: unclassified GitHub repositories: {unexpected}",
+            file=sys.stderr,
         )
     wrong = sorted(
         name for name in expected if name in remote and expected[name] != remote[name]

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
 import shutil
 import sys
@@ -163,7 +165,7 @@ class OrganizationScopeTests(unittest.TestCase):
         ]
         self.assertEqual(validate_github_inventory(scope, inventory), 36)
 
-    def test_unclassified_github_repository_fails_closed(self) -> None:
+    def test_unclassified_github_repository_is_reported_not_fatal(self) -> None:
         scope = load_scope(ROOT)
         inventory = [
             {
@@ -183,8 +185,10 @@ class OrganizationScopeTests(unittest.TestCase):
                 "isFork": False,
             }
         ]
-        with self.assertRaisesRegex(OrganizationScopeError, "unexpected=.*brand-new"):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
             validate_github_inventory(scope, inventory)
+        self.assertIn("brand-new", stderr.getvalue())
 
 
 if __name__ == "__main__":
