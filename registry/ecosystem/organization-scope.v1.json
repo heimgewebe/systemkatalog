@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_organization_scope",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-08",
   "source": {
     "provider": "github",
     "organization": "heimgewebe",
-    "observedAt": "2026-11-29T14:18:48Z",
+    "observedAt": "2026-12-08T06:38:40Z",
     "selection": {
       "archived": "include",
       "fork": false
     },
-    "repositoryCount": 36
+    "repositoryCount": 37
   },
   "repositories": [
     {
@@ -108,6 +108,14 @@
       "classification": "excluded",
       "node": null,
       "reason": "Local-first workbench for scanning, OCR, transcription and media digitization. Not yet admitted as a Systemkatalog system; exclusion records complete GitHub organization scope without granting catalog authority pending explicit component admission and truth-owner modeling."
+    },
+    {
+      "name": "familiengewebe",
+      "repository": "heimgewebe/familiengewebe",
+      "visibility": "public",
+      "classification": "excluded",
+      "node": null,
+      "reason": "Independent self-hosted family organization application for calendar, tasks and shopping, with an optional assistant interface. Organization inventory only; public source does not imply public runtime or data, and no Systemkatalog system admission or cross-system truth authority is asserted."
     },
     {
       "name": "fotoatelier",

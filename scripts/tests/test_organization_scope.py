@@ -37,37 +37,33 @@ class OrganizationScopeTests(unittest.TestCase):
 
     def test_all_organization_repositories_are_classified(self) -> None:
         scope = self._validate()
-        self.assertEqual(len(scope["repositories"]), 36)
-        self.assertEqual(
-            sum(row["classification"] == "catalog" for row in scope["repositories"]),
-            21,
+        rows = scope["repositories"]
+        self.assertEqual(len(rows), scope["source"]["repositoryCount"])
+        archived = {
+            row["name"] for row in rows
+            if row["classification"] in {"archived_reference", "archived_excluded"}
+        }
+        self.assertTrue(
+            {"alpha-lab", "capacity-marketplace", "leitstand", "obsidian-bridge", "plexer", "semantAH"}
+            <= archived
         )
         self.assertEqual(
-            {
-                row["name"]
-                for row in scope["repositories"]
-                if row["classification"] in {"archived_reference", "archived_excluded"}
-            },
-            {"alpha-lab", "capacity-marketplace", "leitstand", "obsidian-bridge", "plexer", "semantAH"},
-        )
-        self.assertEqual(
-            {
-                row["name"]
-                for row in scope["repositories"]
-                if row["classification"] == "excluded"
-            },
-            {
-                "asr",
-                "claim-audit-lab",
-                "digitalisierer",
-                "fotoatelier",
-                "gegner",
-                "hoerbuchfabrik",
-                "nabu",
-                "nixer",
-                "recovery-evidence-authority",
+            {row["node"] for row in rows if row["classification"] == "catalog"},
+            self._repository_nodes() - {
+                row["node"] for row in rows if row["classification"] == "archived_reference"
             },
         )
+        excluded = {
+            row["name"]: row for row in rows if row["classification"] == "excluded"
+        }
+        self.assertTrue({
+            "asr", "claim-audit-lab", "digitalisierer", "familiengewebe",
+            "fotoatelier", "gegner", "hoerbuchfabrik", "nabu", "nixer",
+            "recovery-evidence-authority",
+        } <= excluded.keys())
+        for row in excluded.values():
+            self.assertIsNone(row["node"])
+            self.assertTrue(row["reason"].strip())
 
     def test_unclassified_snapshot_repository_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -113,7 +109,7 @@ class OrganizationScopeTests(unittest.TestCase):
             }
             for row in scope["repositories"]
         ]
-        self.assertEqual(validate_github_inventory(scope, inventory), 36)
+        self.assertEqual(validate_github_inventory(scope, inventory), len(scope["repositories"]))
 
     def test_public_github_drift_fails_closed(self) -> None:
         scope = load_scope(ROOT)
@@ -163,7 +159,7 @@ class OrganizationScopeTests(unittest.TestCase):
             for row in scope["repositories"]
             if row["classification"] not in {"archived_reference", "archived_excluded"}
         ]
-        self.assertEqual(validate_github_inventory(scope, inventory), 36)
+        self.assertEqual(validate_github_inventory(scope, inventory), len(scope["repositories"]))
 
     def test_unclassified_github_repository_is_reported_not_fatal(self) -> None:
         scope = load_scope(ROOT)

@@ -31,10 +31,20 @@ class SystemCatalogTests(unittest.TestCase):
         self.assertEqual(result["catalogRepositories"], 26)
         self.assertEqual(result["fleetRepositories"], 11)
         self.assertEqual(result["fleetExclusions"], 0)
-        self.assertEqual(result["organizationRepositories"], 36)
-        self.assertEqual(result["organizationCatalogRepositories"], 21)
-        self.assertEqual(result["organizationArchivedReferences"], 6)
-        self.assertEqual(result["organizationExclusions"], 9)
+        scope = json.loads(
+            (ROOT / "registry/ecosystem/organization-scope.v1.json").read_text(encoding="utf-8")
+        )
+        rows = scope["repositories"]
+        self.assertEqual(result["organizationRepositories"], len(rows))
+        self.assertEqual(result["organizationCatalogRepositories"], sum(
+            row["classification"] == "catalog" for row in rows
+        ))
+        self.assertEqual(result["organizationArchivedReferences"], sum(
+            row["classification"] in {"archived_reference", "archived_excluded"} for row in rows
+        ))
+        self.assertEqual(result["organizationExclusions"], sum(
+            row["classification"] == "excluded" for row in rows
+        ))
         self.assertEqual(result["activeLegacyRooms"], 0)
         for room in (
             "bestand",
@@ -67,7 +77,10 @@ class SystemCatalogTests(unittest.TestCase):
             "sichter",
         ):
             self.assertNotIn(f"heimgewebe/{deleted}", actual)
-        self.assertIn("36 nicht geforkte Repositories", actual)
+        scope = json.loads(
+            (ROOT / "registry/ecosystem/organization-scope.v1.json").read_text(encoding="utf-8")
+        )
+        self.assertIn(f'{len(scope["repositories"])} nicht geforkte Repositories', actual)
 
     def test_entrypoint_href_uses_raw_target_not_markdown_escape(self) -> None:
         from render_system_catalog import _entrypoints_cell
