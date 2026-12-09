@@ -71,7 +71,14 @@ class FleetCoverageTests(unittest.TestCase):
             for item in coverage["repositories"]
             if item["membership"] == "archived-reference"
         }
-        self.assertEqual(archived, {"semantAH", "plexer", "leitstand", "obsidian-bridge", "alpha-lab"})
+        scope = json.loads(
+            (ROOT / "registry/ecosystem/organization-scope.v1.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(archived, {
+            row["name"] for row in scope["repositories"]
+            if row["classification"] == "archived_reference"
+        })
+        self.assertTrue({"semantAH", "plexer", "leitstand", "obsidian-bridge", "alpha-lab"} <= archived)
 
     def test_parser_and_comparison_accept_authority_shape(self) -> None:
         source_text = """---

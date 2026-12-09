@@ -3,7 +3,7 @@
   "kind": "system_catalog_inventory",
   "owner": "repo:systemkatalog",
   "catalogRole": "canonical_system_inventory",
-  "updatedAt": "2026-09-21",
+  "updatedAt": "2026-12-09",
   "nodes": [
     {
       "id": "actor:alexander",
@@ -683,10 +683,11 @@
         "contracts": "https://github.com/heimgewebe/snippet-engine-control/tree/main/contracts"
       },
       "lifecycle": {
-        "state": "active",
-        "reviewedAt": "2026-07-26",
+        "state": "archived",
+        "reviewedAt": "2026-12-09",
         "evidenceRefs": [
-          "registry/ecosystem/organization-scope.v1.json"
+          "https://github.com/heimgewebe/snippet-engine-control",
+          "https://github.com/heimgewebe/snippet-engine-control/blob/f0374f216b3cbbad72cb6a1020364f82a8482c9e/README.md"
         ]
       }
     },

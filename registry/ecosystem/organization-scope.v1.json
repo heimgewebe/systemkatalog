@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_organization_scope",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "source": {
     "provider": "github",
     "organization": "heimgewebe",
-    "observedAt": "2026-12-08T06:38:40Z",
+    "observedAt": "2026-12-09T04:29:01Z",
     "selection": {
       "archived": "include",
       "fork": false
@@ -289,9 +289,9 @@
       "name": "snippet-engine-control",
       "repository": "heimgewebe/snippet-engine-control",
       "visibility": "public",
-      "classification": "catalog",
+      "classification": "archived_reference",
       "node": "repo:snippet-engine-control",
-      "reason": "engine-neutral contract, diagnostics and diffable export-planning layer for text-expansion systems"
+      "reason": "Historical engine-neutral diagnostics and export-planning layer for text-expansion systems. No active service or Fleet role; archived repository remains available as a reference. Native Espanso runtime is independent."
     },
     {
       "name": "systemkatalog",

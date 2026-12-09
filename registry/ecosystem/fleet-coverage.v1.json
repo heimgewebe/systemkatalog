@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_fleet_coverage",
-  "updatedAt": "2026-11-15",
+  "updatedAt": "2026-12-09",
   "membershipAuthority": {
     "repository": "heimgewebe/metarepo",
     "commit": "df6ccc2fe8f9e7c11bca2539ea5edf9b7e200796",
@@ -139,7 +139,7 @@
       "node": "repo:snippet-engine-control",
       "repository": "heimgewebe/snippet-engine-control",
       "entrypoint": "https://github.com/heimgewebe/snippet-engine-control",
-      "membership": "catalog-only"
+      "membership": "archived-reference"
     },
     {
       "node": "repo:systemkatalog",
