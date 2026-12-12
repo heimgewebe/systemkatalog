@@ -206,8 +206,18 @@ class SystemCatalogTests(unittest.TestCase):
         self.assertEqual(heim_pc["truthOwnership"], [])
         self.assertEqual(
             heim_pc["entrypoints"]["operatorEntry"],
-            "https://github.com/heimgewebe/heim-pc/blob/8a8ba30aec53a732c1dc170f690b61773fc541c5/manifest/operator-entry.v1.json",
+            "https://github.com/heimgewebe/heim-pc/blob/21da6a19c28b03ad737dd42ca18e4dfa8707e820/manifest/operator-entry.v1.json",
         )
+        for key, path in (("netdataRunbook", "netdata-monitoring.md"),
+                          ("diagnosticToolkit", "diagnostic-toolkit.md")):
+            self.assertEqual(
+                heim_pc["entrypoints"][key],
+                "https://github.com/heimgewebe/heim-pc/blob/21da6a19c28b03ad737dd42ca18e4dfa8707e820/runbooks/" + path,
+            )
+        grabowski = by_id["repo:grabowski"]["entrypoints"]
+        self.assertEqual(grabowski["hostDiagnostics"], heim_pc["entrypoints"]["operatorEntry"])
+        self.assertTrue(grabowski["capabilityCatalog"].endswith("/contracts/capability-catalog.v1.json"))
+        self.assertTrue(grabowski["modelRouter"].endswith("/config/coding-agent-catalog.json"))
         self.assertEqual(
             heim_pc["entrypoints"]["asrPolicy"],
             "https://github.com/heimgewebe/asr/blob/55fbf9fc817ce5bef72bde0e8038a748b4a501ea/manifest/asr-engine-policy.v1.json",

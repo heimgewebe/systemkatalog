@@ -80,8 +80,8 @@ EXPECTED = {
     },
     "repo:heim-pc": {
         "repository": "heimgewebe/heim-pc",
-        "commit": "8a8ba30aec53a732c1dc170f690b61773fc541c5",
-        "sha256": "ff2b197f473cac119348c98d30090c3db40bd0acb164f2c649f3739e06141b17",
+        "commit": "21da6a19c28b03ad737dd42ca18e4dfa8707e820",
+        "sha256": "a541b3a9d5cdcc922d12ab7fb791f54e5c3f64e27bfeb9e3437a4198674006a8",
         "path": "manifest/operator-entry.v1.json",
     },
     "repo:commonworld": {
