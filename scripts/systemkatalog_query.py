@@ -268,6 +268,8 @@ def _node(nodes: list[Any], query_value: str) -> dict[str, Any]:
             repository = entrypoints.get("repository")
             if isinstance(repository, str):
                 aliases.add(repository.rstrip("/").split("/")[-1])
+                if repository.rstrip("/").casefold() == "https://github.com/" + query_value.strip().casefold():
+                    aliases.add(query_value)
         if wanted in {_normal(alias) for alias in aliases if alias}:
             matches.append(candidate)
     if len(matches) != 1:
@@ -277,6 +279,41 @@ def _node(nodes: list[Any], query_value: str) -> dict[str, Any]:
             details={"query": query_value, "matchCount": len(matches)},
         )
     return matches[0]
+
+
+def _scope_hint(root: Path, value: str, nodes: list[Any]) -> dict[str, Any]:
+    """Explain a miss without admitting a system or deriving ownership."""
+    path = "registry/ecosystem/organization-scope.v1.json"
+    scope, evidence = _read_document(root, path)
+    rows = _required_list(scope, "repositories", path=path)
+    source = scope.get("source")
+    if (scope.get("kind") != "system_catalog_organization_scope"
+            or scope.get("schemaVersion") != 1 or not isinstance(source, dict)
+            or source.get("organization") != "heimgewebe"
+            or source.get("repositoryCount") != len(rows)):
+        raise CatalogQueryError("source_malformed", "invalid organization scope", path=path)
+    key = value.strip().casefold().removeprefix("repo:").removeprefix("heimgewebe/")
+    hints = {"resolution": "unknown", "scopeEvidence": evidence}
+    seen = set()
+    for row in rows:
+        name = row.get("name") if isinstance(row, dict) else None
+        if (not isinstance(name, str) or not name or name.casefold() in seen
+                or row.get("repository") != "heimgewebe/" + name):
+            raise CatalogQueryError("source_malformed", "invalid scope repository", path=path)
+        seen.add(name.casefold())
+        if name.casefold() != key:
+            continue
+        if (row.get("classification") not in ("excluded", "archived_excluded")
+                or row.get("node") is not None or not isinstance(row.get("reason"), str)):
+            raise CatalogQueryError("inconsistent_catalog", "scope and nodes disagree", path=path)
+        hints.update(resolution=row["classification"], reason=row["reason"])
+        if row.get("visibility") == "public":
+            hints["repository"] = "https://github.com/" + row["repository"]
+        if name == "asr":
+            host = _node(nodes, "repo:heim-pc")
+            hints["operatorEntry"] = host["entrypoints"]["operatorEntry"]
+            hints["intent"] = "audio.transcribe"
+    return hints
 
 
 def _index_unique(
@@ -473,7 +510,15 @@ def _result_for(
                 details={"command": command},
             )
         nodes, source_by_system, resilience_by_system = _system_indexes(documents)
-        node = _node(nodes, value)
+        try:
+            node = _node(nodes, value)
+        except CatalogQueryError as exc:
+            if exc.code == "query_not_unique":
+                if exc.details.get("matchCount") == 0:
+                    exc.details.update(_scope_hint(root, value, nodes))
+                else:
+                    exc.details["resolution"] = "ambiguous"
+            raise
         node_id = node.get("id")
         if not isinstance(node_id, str):
             raise CatalogQueryError(
