@@ -34,7 +34,8 @@ Er pflegt keine Aufgabenpriorität, keinen Taskstatus, keine Runtime-Gesundheit,
 - CI und Review-Gates: technische Prüfsignale.
 - Runtime, systemd, Logs und Healthchecks: laufende Dienste.
 - RepoGround: einzige aktive Identität für verifizierbaren, zitierfähigen Codebase-Kontext; frühere Namen begründen weder Alias noch Parallelprodukt.
-- Leitstand: allgemeine Live-Anzeige.
+- Hostdiagnose über `entrypoints repo:heim-pc` und `host.diagnostics`. Leitstand ist archiviert.
+- Modellwahl über `truth-owner agent_routing`, dann `entrypoints repo:grabowski`. Für aktuelle Kontingente `grabowski_coding_agent_catalog` abfragen.
 - Metarepo: Mitgliedschaft in der Heimgewebe-Fleet.
 - Systemkatalog: stabile Ökosystem-Semantik, Repository-Abdeckung und Zuordnung der Wahrheitsdomänen.
 
