@@ -17,6 +17,28 @@ from systemkatalog_query import query, query_safe  # noqa: E402
 
 
 class SystemkatalogQueryTests(unittest.TestCase):
+    def test_scope_misses_are_explained_without_granting_ownership(self) -> None:
+        for value in ("asr", "repo:asr", "heimgewebe/ASR", "gegner"):
+            result = query_safe(ROOT, "repository", value)
+            self.assertEqual(result["status"], "degraded")
+            details = result["error"]["details"]
+            self.assertEqual(details["matchCount"], 0)
+            self.assertEqual(details["resolution"], "excluded")
+            self.assertEqual(len(details["scopeEvidence"]["sha256"]), 64)
+            if value != "gegner":
+                self.assertEqual(details["intent"], "audio.transcribe")
+                self.assertIn("operator-entry.v1.json", details["operatorEntry"])
+        miss = query_safe(ROOT, "entrypoints", "never-admitted-example")
+        self.assertEqual(miss["error"]["details"]["resolution"], "unknown")
+        self.assertEqual(query(ROOT, "repository", "heimgewebe/grabowski")["status"], "ok")
+
+    def test_missing_scope_is_not_an_unknown_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = self._copy_catalog(Path(directory))
+            (root / "registry/ecosystem/organization-scope.v1.json").unlink()
+            self.assertEqual(query_safe(root, "system", "asr")["error"]["code"], "source_missing")
+            self.assertEqual(query(root, "system", "grabowski")["status"], "ok")
+
     def _copy_catalog(self, destination: Path) -> Path:
         shutil.copytree(ROOT / "registry", destination / "registry")
         shutil.copytree(ROOT / "rendered", destination / "rendered")

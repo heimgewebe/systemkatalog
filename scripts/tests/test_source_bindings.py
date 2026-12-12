@@ -47,9 +47,9 @@ class SourceBindingTests(unittest.TestCase):
                 "sha256": "9f22e6414f841ed017589586d655fbcbe636c14a54ad02c09a7408c095fe9ffe",
             },
             "repo:heim-pc": {
-                "commit": "8a8ba30aec53a732c1dc170f690b61773fc541c5",
+                "commit": "21da6a19c28b03ad737dd42ca18e4dfa8707e820",
                 "path": "manifest/operator-entry.v1.json",
-                "sha256": "ff2b197f473cac119348c98d30090c3db40bd0acb164f2c649f3739e06141b17",
+                "sha256": "a541b3a9d5cdcc922d12ab7fb791f54e5c3f64e27bfeb9e3437a4198674006a8",
             },
         }
         for system, source in expected.items():

@@ -49,9 +49,9 @@ Dafür gelten die Primärquellen:
 | Technische Prüfergebnisse | CI und Review-Gates |
 | Laufende Dienste | Runtime, systemd, Healthchecks und Logs |
 | Verifizierbarer, zitierfähiger Codebase-Kontext | RepoGround |
-| Allgemeine Live-Anzeige | Leitstand |
+| Hostdiagnose | Heim-PC über `host.diagnostics`, Dienstzustand an der jeweiligen Quelle |
 
-Das lokale **Heim-PC ChatGPT Dashboard** ist zusätzlich als read-only Zugriffssicht katalogisiert. Es projiziert ausgewählte Bureau-/Grabowski-/Hostdaten, besitzt aber keine eigene Wahrheitsdomäne und ersetzt Leitstand nicht.
+Das lokale **Heim-PC ChatGPT Dashboard** projiziert ausgewählte Bureau-, Grabowski- und Hostdaten. Leitstand ist archiviert. Eine allgemeine Live-Anzeige hat derzeit keine ausgewiesene Zuständigkeit.
 
 RepoGround ist die einzige aktive Produkt-, Repository-, Befehls- und Runtimeidentität. Frühere Namen bleiben ausschließlich in unveränderlichen historischen Belegen oder versionierten Datenkennungen erhalten und sind keine aktiven Kompatibilitätseinstiege.
 
@@ -82,7 +82,8 @@ python3 scripts/systemkatalog_query.py system grabowski
 python3 scripts/systemkatalog_query.py repository weltgewebe
 python3 scripts/systemkatalog_query.py truth-owner agent_routing
 python3 scripts/systemkatalog_query.py relations bureau
-python3 scripts/systemkatalog_query.py entrypoints leitstand
+python3 scripts/systemkatalog_query.py entrypoints repo:heim-pc
+python3 scripts/systemkatalog_query.py entrypoints repo:grabowski
 python3 scripts/systemkatalog_query.py failure-domain host:heim-pc
 python3 scripts/systemkatalog_query.py recovery-mode grabowski-release-rollback
 python3 scripts/systemkatalog_query.py authority-matrix
@@ -124,7 +125,7 @@ nicht automatisch aktualisiert.
 
 Der GitHub-Reader besitzt standardmäßig ein globales, fail-closed Laufzeitbudget von 25 Sekunden. Es lässt sich mit `--budget-seconds` explizit ändern. Ist das Gesamtbudget ausgeschöpft, bricht der Reader ab, statt eine unvollständige Observation als frischen Katalogstand auszugeben.
 
-Der Systemkatalog bleibt damit statisch. Laufzustand und Alarmanzeige gehören weiterhin in Bureau, Leitstand, CI und die lokale Operatorumgebung.
+Der Systemkatalog bleibt statisch. Laufzustand und Alarme werden an den jeweiligen Dienst-, CI- und Hostquellen geprüft.
 
 ## Bereitstellung
 
