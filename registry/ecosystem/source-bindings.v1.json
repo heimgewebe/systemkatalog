@@ -89,7 +89,7 @@
     {
       "system": "repo:commonthing",
       "source": {
-        "repository": "heimgewebe/commonthing",
+        "repository": "alexdermohr/commonthing",
         "commit": "1ad6f258b0d3634f338c72f7472ffd8ea4ec4042",
         "locator": {
           "kind": "file",

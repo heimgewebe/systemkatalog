@@ -37,9 +37,9 @@ class FleetCoverageTests(unittest.TestCase):
             coverage["membershipAuthority"],
             {
                 "repository": "heimgewebe/metarepo",
-                "commit": "df6ccc2fe8f9e7c11bca2539ea5edf9b7e200796",
+                "commit": "43b7fc7150790948ae10e969e659a1925fc7b706",
                 "path": "fleet/repos.yml",
-                "contentSha256": "36adab74da33db4513190661c4664ba00e78cf5661abb9a0026c36170d39ce20",
+                "contentSha256": "26c2411ea7ed900c4f76f575acd0435da14098ba4405571a119576cf018e5452",
                 "scope": "fleet_membership_only",
             },
         )
@@ -85,7 +85,7 @@ class FleetCoverageTests(unittest.TestCase):
 static:
   include:
     - name: weltgewebe
-      url: "https://github.com/heimgewebe/commonthing"
+      url: "https://github.com/alexdermohr/commonthing"
       status: related
     - name: vault-privat
       status: related
@@ -173,6 +173,24 @@ repos:
                 FleetCoverageError, "repository coverage mismatch"
             ):
                 validate_coverage(target, nodes)
+
+    def test_independent_source_is_narrowly_bound(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            path = target / "registry/ecosystem/fleet-coverage.v1.json"
+            path.parent.mkdir(parents=True)
+            data = load_coverage(ROOT)
+            row = next(r for r in data["repositories"] if r["node"] == "repo:commonthing")
+            for owner, membership in (
+                ("heimgewebe", "related"), ("other", "related"), ("alexdermohr", "fleet")
+            ):
+                with self.subTest(owner=owner, membership=membership):
+                    row["repository"] = f"{owner}/commonthing"
+                    row["entrypoint"] = "https://github.com/" + row["repository"]
+                    row["membership"] = membership
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with self.assertRaises(FleetCoverageError):
+                        validate_coverage(target, self._repository_nodes())
 
     def test_wrong_authority_owner_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

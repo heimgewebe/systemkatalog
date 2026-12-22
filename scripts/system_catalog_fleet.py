@@ -93,6 +93,10 @@ def validate_coverage(root: Path, repository_nodes: set[str]) -> dict[str, Any]:
         match = (
             REPOSITORY_RE.fullmatch(repository) if isinstance(repository, str) else None
         )
+        if node == "repo:commonthing":
+            if repository != "alexdermohr/commonthing" or row["membership"] != "related":
+                raise FleetCoverageError("Commonthing requires its independent related repository")
+            match = re.fullmatch(r"alexdermohr/(commonthing)", repository)
         if node not in repository_nodes or match is None:
             raise FleetCoverageError(
                 f"Fleet mapping {index} references unknown repository"

@@ -39,6 +39,7 @@ class OrganizationScopeTests(unittest.TestCase):
         scope = self._validate()
         rows = scope["repositories"]
         self.assertEqual(len(rows), scope["source"]["repositoryCount"])
+        self.assertNotIn("commonthing", {row["name"] for row in rows})
         archived = {
             row["name"] for row in rows
             if row["classification"] in {"archived_reference", "archived_excluded"}
@@ -49,7 +50,7 @@ class OrganizationScopeTests(unittest.TestCase):
         )
         self.assertEqual(
             {row["node"] for row in rows if row["classification"] == "catalog"},
-            self._repository_nodes() - {
+            self._repository_nodes() - {"repo:commonthing"} - {
                 row["node"] for row in rows if row["classification"] == "archived_reference"
             },
         )
