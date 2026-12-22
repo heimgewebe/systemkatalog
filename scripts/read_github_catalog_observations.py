@@ -226,6 +226,24 @@ def observe(
     }
     scope_by_repo = {item["repository"]: item for item in scope["repositories"]}
     systems = bindings["systems"]
+    # Observe the independent source without adding it to the organization inventory.
+    related = "alexdermohr/commonthing"
+    if any(item["source"]["repository"] == related for item in systems):
+        meta = _gh_json(f"repos/{related}", deadline=deadline)
+        if (
+            meta.get("id") != 1062717255
+            or meta.get("full_name") != related
+            or meta.get("private") is not False
+            or meta.get("archived") is not False
+        ):
+            raise RuntimeError("Unexpected Commonthing repository identity or status")
+        by_repo[related] = {
+            "nameWithOwner": related,
+            "defaultBranchRef": {"name": meta["default_branch"]},
+            "description": meta.get("description"),
+            "visibility": "public",
+            "isArchived": False,
+        }
     heads = _resolve_repository_heads(systems, by_repo, deadline=deadline)
     ordered: list[dict[str, Any] | None] = [None] * len(systems)
     file_jobs: list[tuple[int, str, str, str, str]] = []

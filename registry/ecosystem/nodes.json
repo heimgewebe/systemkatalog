@@ -144,18 +144,18 @@
         "weltgewebe_target_architecture"
       ],
       "entrypoints": {
-        "repository": "https://github.com/heimgewebe/commonthing",
-        "targetArchitecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "foundationStatus": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/reports/weltgewebe-os-foundation-status.md",
-        "operatorRunbook": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbook.md",
-        "recoveryRunbook": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/kubernetes-ha-recovery-proof.md",
-        "federationContract": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/contracts/federation/v1"
+        "repository": "https://github.com/alexdermohr/commonthing",
+        "targetArchitecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "foundationStatus": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/reports/weltgewebe-os-foundation-status.md",
+        "operatorRunbook": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbook.md",
+        "recoveryRunbook": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/kubernetes-ha-recovery-proof.md",
+        "federationContract": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/contracts/federation/v1"
       },
       "lifecycle": {
         "state": "active",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }
@@ -745,15 +745,15 @@
       ],
       "truthOwnership": [],
       "entrypoints": {
-        "architecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "masterplan": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/blueprints/weltgewebe-os-masterplan.md",
-        "foundationStatus": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/reports/weltgewebe-os-foundation-status.md"
+        "architecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "masterplan": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/blueprints/weltgewebe-os-masterplan.md",
+        "foundationStatus": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/docs/reports/weltgewebe-os-foundation-status.md"
       },
       "lifecycle": {
         "state": "active",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }
@@ -773,15 +773,15 @@
         "weltgewebe_cell_domain_truth"
       ],
       "entrypoints": {
-        "architecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "federationDecision": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0011__foederierte-gewebezellen.md",
-        "cellDescriptor": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/contracts/federation/v1/cell-descriptor.schema.json"
+        "architecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "federationDecision": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0011__foederierte-gewebezellen.md",
+        "cellDescriptor": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/contracts/federation/v1/cell-descriptor.schema.json"
       },
       "lifecycle": {
         "state": "active",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }
@@ -798,16 +798,16 @@
       ],
       "truthOwnership": [],
       "entrypoints": {
-        "architecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "platformDecision": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0010__kubernetes-kanonische-plattform.md",
-        "foundationStatus": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/reports/kubernetes-platform-foundation-status.md",
-        "recoveryProof": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/kubernetes-ha-recovery-proof.md"
+        "architecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "platformDecision": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0010__kubernetes-kanonische-plattform.md",
+        "foundationStatus": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/reports/kubernetes-platform-foundation-status.md",
+        "recoveryProof": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/kubernetes-ha-recovery-proof.md"
       },
       "lifecycle": {
         "state": "transition",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }
@@ -824,15 +824,15 @@
       ],
       "truthOwnership": [],
       "entrypoints": {
-        "architecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "federationDecision": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0011__foederierte-gewebezellen.md",
-        "wireContract": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/specs/federation-wire-v1.md"
+        "architecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "federationDecision": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/adr/ADR-0011__foederierte-gewebezellen.md",
+        "wireContract": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/specs/federation-wire-v1.md"
       },
       "lifecycle": {
         "state": "active",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }
@@ -850,15 +850,15 @@
       ],
       "truthOwnership": [],
       "entrypoints": {
-        "architecture": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
-        "operatorRunbook": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbook.md",
-        "incidentResponse": "https://github.com/heimgewebe/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/incident-response.md"
+        "architecture": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+        "operatorRunbook": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbook.md",
+        "incidentResponse": "https://github.com/alexdermohr/commonthing/blob/322655285b520d04363e48487ae64d57264de573/docs/runbooks/incident-response.md"
       },
       "lifecycle": {
         "state": "active",
         "reviewedAt": "2026-11-26",
         "evidenceRefs": [
-          "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
+          "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md",
           "bureau:WELTGEWEBE-OS-V1-T010"
         ]
       }

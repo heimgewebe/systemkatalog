@@ -119,13 +119,18 @@ def validate_scope(
 
     if names != sorted(names, key=str.casefold) or len(names) != len(set(names)):
         raise OrganizationScopeError("organization scope rows must be unique and sorted")
-    if catalog_nodes != repository_nodes:
+    external = {
+        row["node"] for row in coverage["repositories"]
+        if row["repository"] == "alexdermohr/commonthing" and row["membership"] == "related"
+    }
+    organization_nodes = repository_nodes - external
+    if catalog_nodes != organization_nodes:
         raise OrganizationScopeError(
-            f"organization catalog coverage mismatch; missing={sorted(repository_nodes - catalog_nodes)}, "
-            f"extra={sorted(catalog_nodes - repository_nodes)}"
+            f"organization catalog coverage mismatch; missing={sorted(organization_nodes - catalog_nodes)}, "
+            f"extra={sorted(catalog_nodes - organization_nodes)}"
         )
     mapped_nodes = {row["node"] for row in coverage["repositories"]}
-    if mapped_nodes != catalog_nodes:
+    if mapped_nodes - external != catalog_nodes:
         raise OrganizationScopeError("organization scope differs from repository coverage")
     if exclusions & {node.split(":", 1)[1] for node in repository_nodes}:
         raise OrganizationScopeError("organization exclusions overlap catalog repositories")

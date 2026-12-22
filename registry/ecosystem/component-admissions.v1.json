@@ -84,7 +84,7 @@
       "reviewOrRetirementPath": "Review when commonThing is renamed, superseded or stops carrying the normative commonThing target architecture; retire this repository identity only after a canonical successor and preserved product/domain provenance are evidenced.",
       "source": {
         "kind": "repository_normative_contract",
-        "ref": "https://github.com/heimgewebe/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md"
+        "ref": "https://github.com/alexdermohr/commonthing/blob/1ad6f258b0d3634f338c72f7472ffd8ea4ec4042/architecture/commonthing-os.md"
       },
       "doesNotEstablish": [
         "task priority or closeout authority",

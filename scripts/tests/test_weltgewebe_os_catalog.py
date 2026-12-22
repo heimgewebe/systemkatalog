@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ARCH_SHA = "1ad6f258b0d3634f338c72f7472ffd8ea4ec4042"
 ARCH_PATH = "architecture/commonthing-os.md"
-ARCH_URL = f"https://github.com/heimgewebe/commonthing/blob/{ARCH_SHA}/{ARCH_PATH}"
+ARCH_URL = f"https://github.com/alexdermohr/commonthing/blob/{ARCH_SHA}/{ARCH_PATH}"
 
 
 def load(relative: str):

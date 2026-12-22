@@ -19,7 +19,7 @@ EXPECTED = {
         "path": "README.md",
     },
     "repo:commonthing": {
-        "repository": "heimgewebe/commonthing",
+        "repository": "alexdermohr/commonthing",
         "commit": "1ad6f258b0d3634f338c72f7472ffd8ea4ec4042",
         "sha256": "23c632da37de6a3e7b3914365bff305315d8c35683386cfc204c68c624bdc9a3",
         "path": "architecture/commonthing-os.md",
