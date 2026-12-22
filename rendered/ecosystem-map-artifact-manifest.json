@@ -9,18 +9,18 @@
       "sha256": "60113f8484f7b6595c3fcb47952f5af2c8597ea816c5a61951d0b62065a100f0"
     },
     {
-      "bytes": 53632,
+      "bytes": 53679,
       "contentType": "text/markdown",
       "path": "rendered/system-catalog.md",
       "role": "rendered_catalog_markdown",
-      "sha256": "1d05c564250a4fbbe354486f9315d3399279c37adee7292b23021de5474e9b29"
+      "sha256": "d3bf2bc7ea5aefd7282c5f1b31fba7e58dccabd0fbb9762c96ae4cd199417e6b"
     },
     {
-      "bytes": 36043,
+      "bytes": 36071,
       "contentType": "application/json",
       "path": "registry/ecosystem/nodes.json",
       "role": "registry_nodes",
-      "sha256": "f7c1026eee2775bb8d2a9eae0212845d45d7e63637f4ed7d0a69372004d5e2f9"
+      "sha256": "cb8ac17e818ae161f9cacc703446509e67fa8703c5e7b219fbd93e488b9526d0"
     },
     {
       "bytes": 11417,
@@ -58,8 +58,8 @@
   "schemaPath": "catalog/ecosystem-map-artifact-manifest.schema.v1.json",
   "schemaVersion": 1,
   "source": {
-    "commit": "12d7437d220e0520cc033695793491f8c93e2241",
-    "generatedAt": "2026-12-12T07:13:37Z",
+    "commit": "f409ba1f76826e116cd978952ab2b95745814b00",
+    "generatedAt": "2026-12-22T08:32:23Z",
     "repository": "heimgewebe/systemkatalog"
   }
 }
