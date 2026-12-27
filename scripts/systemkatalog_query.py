@@ -601,6 +601,21 @@ def _result_for(
         resilience_by_relation = _relation_index(
             relation_resilience, path=resilience_path
         )
+        lifecycle_by_id = {}
+        for endpoint in nodes:
+            ident = endpoint.get("id")
+            lifecycle = endpoint.get("lifecycle")
+            state = lifecycle.get("state") if isinstance(lifecycle, dict) else None
+            if not isinstance(ident, str) or not isinstance(state, str) or not state:
+                raise CatalogQueryError(
+                    "source_malformed", "node id and lifecycle state required", path=nodes_path
+                )
+            if ident in lifecycle_by_id:
+                raise CatalogQueryError(
+                    "inconsistent_catalog", f"duplicate node {ident}", path=nodes_path
+                )
+            lifecycle_by_id[ident] = state
+
         relations = []
         for edge in edges:
             if not isinstance(edge, dict):
@@ -620,9 +635,20 @@ def _result_for(
                     path=sources_path,
                     details={"relation": list(key)},
                 )
+            if key[0] not in lifecycle_by_id or key[1] not in lifecycle_by_id:
+                raise CatalogQueryError(
+                    "inconsistent_catalog",
+                    f"{edges_path}: unknown endpoint for relation {key}",
+                    path=edges_path,
+                    details={"relation": list(key)},
+                )
             relations.append(
                 {
                     "relation": edge,
+                    "endpointLifecycle": {
+                        "from": lifecycle_by_id[key[0]],
+                        "to": lifecycle_by_id[key[1]],
+                    },
                     "sourceBinding": source,
                     "resilience": resilience_by_relation.get(key),
                 }
@@ -808,9 +834,20 @@ def query(
     root: Path,
     command: str,
     value: str | None = None,
+    *,
+    active_only: bool = False,
 ) -> dict[str, Any]:
     documents, evidence = _documents(root, command)
     result = _result_for(root, command, value, documents)
+    if active_only and command != "relations":
+        raise CatalogQueryError("invalid_query", "active_only requires relations")
+    if command == "relations":
+        result["scope"] = "active" if active_only else "all"
+        if active_only:
+            result["relations"] = [
+                row for row in result["relations"]
+                if all(state == "active" for state in row["endpointLifecycle"].values())
+            ]
     return _envelope(root, command, value, result, evidence)
 
 
@@ -842,9 +879,11 @@ def query_safe(
     root: Path,
     command: str,
     value: str | None = None,
+    *,
+    active_only: bool = False,
 ) -> dict[str, Any]:
     try:
-        return query(root, command, value)
+        return query(root, command, value, active_only=active_only)
     except CatalogQueryError as exc:
         return _error_envelope(root, command, value, exc)
     except (OSError, ValueError, TypeError, KeyError) as exc:
@@ -894,6 +933,11 @@ def main() -> int:
     ):
         child = sub.add_parser(name)
         child.add_argument("value")
+        if name == "relations":
+            child.add_argument(
+                "--active-only", action="store_true",
+                help="Only show relations between two active systems (default: all)",
+            )
     sub.add_parser("authority-matrix")
     sub.add_parser("manifest")
     args = parser.parse_args()
@@ -901,6 +945,7 @@ def main() -> int:
         args.root.resolve(),
         args.command,
         getattr(args, "value", None),
+        active_only=getattr(args, "active_only", False),
     )
     print(
         json.dumps(result, ensure_ascii=False, sort_keys=True)

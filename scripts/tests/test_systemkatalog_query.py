@@ -171,6 +171,33 @@ class SystemkatalogQueryTests(unittest.TestCase):
             ["registry/ecosystem/authority-matrix.v1.json"],
         )
 
+    def test_relation_lifecycle_comes_from_both_endpoints(self) -> None:
+        all_rows = query(ROOT, "relations", "chronik")["result"]["relations"]
+        active = query(ROOT, "relations", "chronik", active_only=True)["result"]
+        self.assertTrue(all_rows)
+        self.assertEqual(active["scope"], "active")
+        nodes = json.loads((ROOT / "registry/ecosystem/nodes.json").read_text())["nodes"]
+        states = {n["id"]: n["lifecycle"]["state"] for n in nodes}
+        expected = []
+        for row in all_rows:
+            endpoints = {k: states[row["relation"][k]] for k in ("from", "to")}
+            self.assertEqual(row["endpointLifecycle"], endpoints)
+            if set(endpoints.values()) == {"active"}:
+                expected.append(row)
+        self.assertEqual(active["relations"], expected)
+        self.assertLess(len(expected), len(all_rows))
+
+    def test_active_scope_does_not_mask_a_missing_endpoint(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = self._copy_catalog(Path(directory))
+            path = root / "registry/ecosystem/nodes.json"
+            doc = json.loads(path.read_text())
+            doc["nodes"] = [n for n in doc["nodes"] if n["id"] != "repo:plexer"]
+            path.write_text(json.dumps(doc))
+            out = query_safe(root, "relations", "chronik", active_only=True)
+            self.assertEqual(out["status"], "degraded")
+            self.assertEqual(out["error"]["code"], "inconsistent_catalog")
+
     def test_relations_preserve_source_bindings_and_add_optional_resilience(
         self,
     ) -> None:
