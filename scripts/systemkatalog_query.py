@@ -515,7 +515,11 @@ def _result_for(
         except CatalogQueryError as exc:
             if exc.code == "query_not_unique":
                 if exc.details.get("matchCount") == 0:
-                    exc.details.update(_scope_hint(root, value, nodes))
+                    hint = _scope_hint(root, value, nodes)
+                    if hint["resolution"] in {"excluded", "archived_excluded"}:
+                        # A known boundary is an answer, never a system binding.
+                        return {**exc.details, **hint}
+                    exc.details.update(hint)
                 else:
                     exc.details["resolution"] = "ambiguous"
             raise
@@ -841,7 +845,9 @@ def query(
     result = _result_for(root, command, value, documents)
     if active_only and command != "relations":
         raise CatalogQueryError("invalid_query", "active_only requires relations")
-    if command == "relations":
+    if isinstance(result, dict) and "scopeEvidence" in result:
+        evidence.append(result["scopeEvidence"])
+    elif command == "relations":
         result["scope"] = "active" if active_only else "all"
         if active_only:
             result["relations"] = [
