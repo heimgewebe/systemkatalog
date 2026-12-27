@@ -17,11 +17,15 @@ from systemkatalog_query import query, query_safe  # noqa: E402
 
 
 class SystemkatalogQueryTests(unittest.TestCase):
-    def test_scope_misses_are_explained_without_granting_ownership(self) -> None:
+    def test_scope_exclusions_are_answers_without_granting_ownership(self) -> None:
         for value in ("asr", "repo:asr", "heimgewebe/ASR", "gegner"):
             result = query_safe(ROOT, "repository", value)
-            self.assertEqual(result["status"], "degraded")
-            details = result["error"]["details"]
+            self.assertEqual(result["status"], "ok")
+            self.assertNotIn("error", result)
+            details = result["result"]
+            self.assertIn(details["scopeEvidence"], result["sourceEvidence"])
+            self.assertNotIn("system", details)
+            self.assertNotIn("sourceBinding", details)
             self.assertEqual(details["matchCount"], 0)
             self.assertEqual(details["resolution"], "excluded")
             self.assertEqual(len(details["scopeEvidence"]["sha256"]), 64)
@@ -31,6 +35,21 @@ class SystemkatalogQueryTests(unittest.TestCase):
         miss = query_safe(ROOT, "entrypoints", "never-admitted-example")
         self.assertEqual(miss["error"]["details"]["resolution"], "unknown")
         self.assertEqual(query(ROOT, "repository", "heimgewebe/grabowski")["status"], "ok")
+
+    def test_exclusion_cli_preserves_the_scope_instead_of_inventing_a_node(self) -> None:
+        for command in ("system", "repository", "entrypoints", "relations"):
+            args = [sys.executable, str(SCRIPTS / "systemkatalog_query.py"),
+                    command, "heimgewebe/familiengewebe"]
+            if command == "relations":
+                args.append("--active-only")
+            payload = json.loads(subprocess.check_output(args, cwd=ROOT, text=True))
+            self.assertEqual(payload["kind"], "system_catalog_query_result")
+            self.assertEqual(payload["result"]["resolution"], "excluded")
+            self.assertNotIn("relations", payload["result"])
+            self.assertNotIn("entrypoints", payload["result"])
+            self.assertIn("registry/ecosystem/organization-scope.v1.json", payload["sourcePaths"])
+        foreign = query_safe(ROOT, "repository", "other/familiengewebe")
+        self.assertEqual(foreign["error"]["details"]["resolution"], "unknown")
 
     def test_missing_scope_is_not_an_unknown_repository(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
