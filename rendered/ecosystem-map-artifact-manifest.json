@@ -2,32 +2,32 @@
   "artifactCount": 6,
   "artifacts": [
     {
-      "bytes": 12597,
+      "bytes": 13308,
       "contentType": "text/mermaid",
       "path": "rendered/ecosystem-registry-map.mmd",
       "role": "canonical_ecosystem_map_mermaid",
-      "sha256": "60113f8484f7b6595c3fcb47952f5af2c8597ea816c5a61951d0b62065a100f0"
+      "sha256": "98265b5d0b156dbc1bb8b3214783bbbd40dc311e73ac4057ad6195527bf49fd8"
     },
     {
-      "bytes": 53679,
+      "bytes": 57003,
       "contentType": "text/markdown",
       "path": "rendered/system-catalog.md",
       "role": "rendered_catalog_markdown",
-      "sha256": "d3bf2bc7ea5aefd7282c5f1b31fba7e58dccabd0fbb9762c96ae4cd199417e6b"
+      "sha256": "0ce3b56db8d9264a4bdc43a9c00853dc20ad7784d7473ff085ed55410cdcc948"
     },
     {
-      "bytes": 36071,
+      "bytes": 37600,
       "contentType": "application/json",
       "path": "registry/ecosystem/nodes.json",
       "role": "registry_nodes",
-      "sha256": "cb8ac17e818ae161f9cacc703446509e67fa8703c5e7b219fbd93e488b9526d0"
+      "sha256": "36eefe9ec34279cd3eaba5e87d744fe861ba10b733b404e36b97cb734f7c5446"
     },
     {
-      "bytes": 11417,
+      "bytes": 12842,
       "contentType": "application/json",
       "path": "registry/ecosystem/edges.json",
       "role": "registry_edges",
-      "sha256": "749fcebd478118d2445c947b29273fdc306c694cfd426bef899c5859b0be2b90"
+      "sha256": "d80958c3df695ea5fb012b5db8bc541958fae52fe70f74ac5bf9f3b263d0ab4e"
     },
     {
       "bytes": 3105,
@@ -37,11 +37,11 @@
       "sha256": "89bc40f488f5c3bc816fab4fc973b37415638fb8f432e5c7c3b6a5c2de9bc03e"
     },
     {
-      "bytes": 37962,
+      "bytes": 38753,
       "contentType": "application/json",
       "path": "registry/ecosystem/resilience.v1.json",
       "role": "resilience_semantics",
-      "sha256": "0ddb2ce554df14bf52a910a6efd63b8416bc569280ff9c9991a3fd010d507af0"
+      "sha256": "14d6d21511f8bfad8f23aac18d04d141c808ce7de70d5139fbae60828ccce37e"
     }
   ],
   "contractVersion": "1",
@@ -58,8 +58,8 @@
   "schemaPath": "catalog/ecosystem-map-artifact-manifest.schema.v1.json",
   "schemaVersion": 1,
   "source": {
-    "commit": "f409ba1f76826e116cd978952ab2b95745814b00",
-    "generatedAt": "2026-12-22T08:32:23Z",
+    "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+    "generatedAt": "2026-12-29T07:37:47Z",
     "repository": "heimgewebe/systemkatalog"
   }
 }
