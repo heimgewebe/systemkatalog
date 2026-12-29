@@ -607,18 +607,17 @@
     {
       "system": "repo:moneypenny",
       "source": {
-        "repository": "heimgewebe/systemkatalog",
-        "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+        "repository": "heimgewebe/moneypenny",
+        "commit": "d2b27325df9756d910cac1c788b83eb934b52fea",
         "locator": {
-          "kind": "json_pointer",
-          "path": "registry/ecosystem/nodes.json",
-          "pointer": "/nodes/37",
-          "contentSha256": "36eefe9ec34279cd3eaba5e87d744fe861ba10b733b404e36b97cb734f7c5446"
+          "kind": "file",
+          "path": "README.md",
+          "contentSha256": "b4cec7caeba5226a360a0f493eba7dd6438aec0ea294a9ad8b47c94831860205"
         },
         "defaultBranch": "main"
       },
       "reviewedAt": "2026-12-29T07:40:00+00:00",
-      "method": "catalog_curator_review",
+      "method": "repository_primary_document",
       "uncertainty": 0.25
     }
   ],
