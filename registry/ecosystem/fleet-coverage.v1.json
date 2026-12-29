@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_fleet_coverage",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-29",
   "membershipAuthority": {
     "repository": "heimgewebe/metarepo",
     "commit": "43b7fc7150790948ae10e969e659a1925fc7b706",
@@ -22,6 +22,12 @@
       "membership": "archived-reference"
     },
     {
+      "node": "repo:audio",
+      "repository": "heimgewebe/audio",
+      "entrypoint": "https://github.com/heimgewebe/audio",
+      "membership": "fleet"
+    },
+    {
       "node": "repo:bureau",
       "repository": "heimgewebe/bureau",
       "entrypoint": "https://github.com/heimgewebe/bureau",
@@ -32,6 +38,12 @@
       "repository": "heimgewebe/chronik",
       "entrypoint": "https://github.com/heimgewebe/chronik",
       "membership": "fleet"
+    },
+    {
+      "node": "repo:commonthing",
+      "repository": "alexdermohr/commonthing",
+      "entrypoint": "https://github.com/alexdermohr/commonthing",
+      "membership": "related"
     },
     {
       "node": "repo:commonworld",
@@ -58,10 +70,10 @@
       "membership": "fleet"
     },
     {
-      "node": "repo:audio",
-      "repository": "heimgewebe/audio",
-      "entrypoint": "https://github.com/heimgewebe/audio",
-      "membership": "fleet"
+      "node": "repo:grosser-adler",
+      "repository": "heimgewebe/grosser-adler",
+      "entrypoint": "https://github.com/heimgewebe/grosser-adler",
+      "membership": "catalog-only"
     },
     {
       "node": "repo:heim-pc",
@@ -88,6 +100,12 @@
       "membership": "fleet"
     },
     {
+      "node": "repo:labor",
+      "repository": "heimgewebe/labor",
+      "entrypoint": "https://github.com/heimgewebe/labor",
+      "membership": "catalog-only"
+    },
+    {
       "node": "repo:leitstand",
       "repository": "heimgewebe/leitstand",
       "entrypoint": "https://github.com/heimgewebe/leitstand",
@@ -98,6 +116,12 @@
       "repository": "heimgewebe/metarepo",
       "entrypoint": "https://github.com/heimgewebe/metarepo",
       "membership": "fleet"
+    },
+    {
+      "node": "repo:moneypenny",
+      "repository": "heimgewebe/moneypenny",
+      "entrypoint": "https://github.com/heimgewebe/moneypenny",
+      "membership": "catalog-only"
     },
     {
       "node": "repo:obsidian-bridge",
@@ -148,28 +172,10 @@
       "membership": "catalog-only"
     },
     {
-      "node": "repo:labor",
-      "repository": "heimgewebe/labor",
-      "entrypoint": "https://github.com/heimgewebe/labor",
-      "membership": "catalog-only"
-    },
-    {
-      "node": "repo:commonthing",
-      "repository": "alexdermohr/commonthing",
-      "entrypoint": "https://github.com/alexdermohr/commonthing",
-      "membership": "related"
-    },
-    {
       "node": "repo:wgx",
       "repository": "heimgewebe/wgx",
       "entrypoint": "https://github.com/heimgewebe/wgx",
       "membership": "fleet"
-    },
-    {
-      "node": "repo:grosser-adler",
-      "repository": "heimgewebe/grosser-adler",
-      "entrypoint": "https://github.com/heimgewebe/grosser-adler",
-      "membership": "catalog-only"
     }
   ],
   "sourceExclusions": [],

@@ -183,6 +183,40 @@
         "deployment authority",
         "automatic remediation"
       ]
+    },
+    {
+      "componentId": "repo:moneypenny",
+      "componentKind": "repository",
+      "admissionClass": "experimental",
+      "purpose": "planned coordination role over Bureau tasks and Grabowski execution, not yet a productive service and without its own queue, journal or writer",
+      "consumers": [
+        "Alex",
+        "Bureau",
+        "Grabowski"
+      ],
+      "truthAuthority": "none: Moneypenny owns no task, execution or ecosystem truth. Bureau keeps tasks and Grabowski keeps execution.",
+      "operatingDependencies": [
+        "repo:bureau",
+        "repo:grabowski",
+        "provider:github"
+      ],
+      "maintenanceBurden": "Keep the role non-productive until an exclusive coordinator is evidenced without a second queue, journal or writer.",
+      "reviewOrRetirementPath": "Promote only after that coordinator is evidenced; otherwise retire the experimental admission without reactivating Regie.",
+      "source": {
+        "kind": "repository_primary_document",
+        "ref": "docs/architecture/moneypenny-role.md"
+      },
+      "doesNotEstablish": [
+        "a productive Moneypenny service",
+        "a second queue",
+        "a journal",
+        "a writer",
+        "task priority",
+        "execution authority",
+        "Regie reactivation"
+      ],
+      "successCriterion": "One exclusive coordinator uses Bureau tasks and Grabowski execution without its own queue, journal or writer.",
+      "reviewBy": "2027-03-31"
     }
   ],
   "doesNotEstablish": [

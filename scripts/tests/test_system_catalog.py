@@ -25,10 +25,10 @@ class SystemCatalogTests(unittest.TestCase):
     def test_repository_catalog_is_valid_and_roomless(self) -> None:
         result = validate(ROOT)
         self.assertEqual(result["status"], "valid")
-        self.assertEqual(result["registrySystems"], 36)
-        self.assertEqual(result["registryRelations"], 43)
+        self.assertEqual(result["registrySystems"], 38)
+        self.assertEqual(result["registryRelations"], 46)
         self.assertEqual(result["authorityDomains"], 19)
-        self.assertEqual(result["catalogRepositories"], 26)
+        self.assertEqual(result["catalogRepositories"], 27)
         self.assertEqual(result["fleetRepositories"], 11)
         self.assertEqual(result["fleetExclusions"], 0)
         scope = json.loads(
@@ -96,7 +96,7 @@ class SystemCatalogTests(unittest.TestCase):
             "id", "name", "type", "purpose", "lifecycle",
             "notResponsibleFor", "truthOwnership", "entrypoints",
         }
-        self.assertEqual(len(data["nodes"]), 36)
+        self.assertEqual(len(data["nodes"]), 38)
         for node in data["nodes"]:
             self.assertEqual(set(node), required)
             self.assertTrue(node["notResponsibleFor"])

@@ -3,7 +3,7 @@
   "kind": "system_catalog_resilience",
   "owner": "repo:systemkatalog",
   "catalogRole": "canonical_stable_resilience_semantics",
-  "updatedAt": "2026-09-21",
+  "updatedAt": "2026-12-29",
   "defaultCriticality": "unknown",
   "criticalityClasses": [
     "foundational",
@@ -755,6 +755,35 @@
         "registry/ecosystem/component-admissions.v1.json"
       ],
       "uncertainty": 0.08
+    },
+    {
+      "system": "concept:heim-pc-host",
+      "criticality": "essential",
+      "failureDomains": [
+        "host:heim-pc"
+      ],
+      "recoveryModeRefs": [],
+      "acceptedSinglePathRisks": [
+        "A complete owner restart without this physical host is not established. repo:heim-pc is not a substitute for the machine."
+      ],
+      "evidence": [
+        "registry/ecosystem/resilience.v1.json"
+      ],
+      "uncertainty": 0.35
+    },
+    {
+      "system": "repo:moneypenny",
+      "criticality": "optional",
+      "failureDomains": [
+        "identity:github",
+        "provider:github"
+      ],
+      "recoveryModeRefs": [],
+      "acceptedSinglePathRisks": [],
+      "evidence": [
+        "docs/architecture/moneypenny-role.md"
+      ],
+      "uncertainty": 0.3
     }
   ],
   "relations": [
