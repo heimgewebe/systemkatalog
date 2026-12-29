@@ -143,7 +143,8 @@ def render_text(root: Path = ROOT) -> str:
     )
     lines.extend([
         "", "## Organisationsumfang", "",
-        f"Der GitHub-Snapshot umfasst {len(organization_rows)} nicht geforkte Repositories. "
+        f"Der klassifizierte Umfang umfasst {len(organization_rows)} nicht geforkte Repositories. "
+        f"Fehlt eine archivierte Referenz in einer späteren GitHub-Liste, ist das keine nachgewiesene Löschung. "
         f"Davon sind {catalog_count} aktive Katalogsysteme, "
         f"{len(archived_references)} "
         f"{'archivierte Referenz' if len(archived_references) == 1 else 'archivierte Referenzen'} "

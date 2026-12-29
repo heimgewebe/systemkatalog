@@ -117,43 +117,43 @@
       "from": "repo:systemkatalog",
       "to": "repo:leitstand",
       "type": "provides",
-      "stability": "stable",
-      "meaning": "Systemkatalog provides map artifacts for Leitstand display."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Systemkatalog provides map artifacts for Leitstand display."
     },
     {
       "from": "repo:leitstand",
       "to": "artifact:ecosystem-map",
       "type": "observes",
-      "stability": "stable",
-      "meaning": "Leitstand observes the map as orientation, not truth."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Leitstand observes the map as orientation, not truth."
     },
     {
       "from": "repo:chronik",
       "to": "repo:leitstand",
       "type": "provides",
-      "stability": "stable",
-      "meaning": "Chronik provides event trace artifacts for timelines."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Chronik provides event trace artifacts for timelines."
     },
     {
       "from": "repo:bureau",
       "to": "repo:leitstand",
       "type": "provides",
-      "stability": "stable",
-      "meaning": "Bureau may provide read-only task status artifacts."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Bureau may provide read-only task status artifacts."
     },
     {
       "from": "service:github",
       "to": "repo:leitstand",
       "type": "provides",
-      "stability": "stable",
-      "meaning": "Primary repo state can be reflected."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Primary repo state can be reflected."
     },
     {
       "from": "service:ci",
       "to": "repo:leitstand",
       "type": "provides",
-      "stability": "stable",
-      "meaning": "Primary check state can be reflected."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Primary check state can be reflected."
     },
     {
       "from": "repo:plexer",
@@ -180,8 +180,8 @@
       "from": "repo:chronik",
       "to": "repo:leitstand",
       "type": "displayed_by",
-      "stability": "stable",
-      "meaning": "Leitstand may display Chronik state without treating the display as authority."
+      "stability": "related",
+      "meaning": "Historical archived-reference only, no current display or truth authority. Leitstand may display Chronik state without treating the display as authority."
     },
     {
       "from": "repo:chronik",
@@ -320,8 +320,8 @@
       "from": "service:heim-pc-chatgpt-dashboard",
       "to": "repo:leitstand",
       "type": "scope_boundary",
-      "meaning": "The local ChatGPT dashboard is a convenience access surface; Leitstand remains the owner of general operator display and neither surface creates canonical task or runtime truth.",
-      "stability": "stable"
+      "meaning": "Historical scope boundary only. Leitstand is an archived reference and does not own general operator display; the local ChatGPT dashboard does not acquire that ownership and creates no canonical task or runtime truth.",
+      "stability": "related"
     },
     {
       "from": "repo:heim-pc-dashboard-chatgpt-app",
@@ -329,6 +329,27 @@
       "type": "implements",
       "stability": "stable",
       "meaning": "The private repository contains the implementation of the local ChatGPT access surface; this code-source relation grants no task, priority, claim, dispatch, execution or general operator-display authority."
+    },
+    {
+      "from": "concept:heim-pc-host",
+      "to": "repo:heim-pc",
+      "type": "hosts",
+      "stability": "bounded",
+      "meaning": "The physical host is a separate failure domain from repo:heim-pc. The repository does not own host criticality or live host health."
+    },
+    {
+      "from": "repo:moneypenny",
+      "to": "repo:bureau",
+      "type": "scope_boundary",
+      "stability": "related",
+      "meaning": "Planned coordinator only. Moneypenny does not own a queue, task truth or a second control plane; Bureau remains the task register."
+    },
+    {
+      "from": "repo:moneypenny",
+      "to": "repo:grabowski",
+      "type": "scope_boundary",
+      "stability": "related",
+      "meaning": "Planned coordinator only. Moneypenny does not own execution, a writer or a journal; Grabowski remains the execution authority."
     }
   ]
 }

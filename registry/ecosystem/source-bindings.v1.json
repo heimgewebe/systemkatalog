@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "system_catalog_source_bindings",
   "catalogRepository": "heimgewebe/systemkatalog",
-  "observedAt": "2026-11-15T10:22:51Z",
+  "observedAt": "2026-12-29T07:40:00Z",
   "systems": [
     {
       "system": "actor:alexander",
@@ -586,6 +586,39 @@
       "reviewedAt": "2026-11-26T04:30:49Z",
       "method": "repository_primary_document",
       "uncertainty": 0.04
+    },
+    {
+      "system": "concept:heim-pc-host",
+      "source": {
+        "repository": "heimgewebe/systemkatalog",
+        "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+        "locator": {
+          "kind": "json_pointer",
+          "path": "registry/ecosystem/nodes.json",
+          "pointer": "/nodes/36",
+          "contentSha256": "36eefe9ec34279cd3eaba5e87d744fe861ba10b733b404e36b97cb734f7c5446"
+        },
+        "defaultBranch": "main"
+      },
+      "reviewedAt": "2026-12-29T07:40:00+00:00",
+      "method": "catalog_curator_review",
+      "uncertainty": 0.25
+    },
+    {
+      "system": "repo:moneypenny",
+      "source": {
+        "repository": "heimgewebe/moneypenny",
+        "commit": "d2b27325df9756d910cac1c788b83eb934b52fea",
+        "locator": {
+          "kind": "file",
+          "path": "README.md",
+          "contentSha256": "b4cec7caeba5226a360a0f493eba7dd6438aec0ea294a9ad8b47c94831860205"
+        },
+        "defaultBranch": "main"
+      },
+      "reviewedAt": "2026-12-29T07:40:00+00:00",
+      "method": "repository_primary_document",
+      "uncertainty": 0.25
     }
   ],
   "relations": [
@@ -1491,6 +1524,69 @@
       "reviewedAt": "2026-09-01T15:45:31Z",
       "method": "catalog_curator_review",
       "uncertainty": 0.08
+    },
+    {
+      "relation": {
+        "from": "concept:heim-pc-host",
+        "to": "repo:heim-pc",
+        "type": "hosts"
+      },
+      "source": {
+        "repository": "heimgewebe/systemkatalog",
+        "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+        "locator": {
+          "kind": "json_pointer",
+          "path": "registry/ecosystem/edges.json",
+          "pointer": "/edges/43",
+          "contentSha256": "d80958c3df695ea5fb012b5db8bc541958fae52fe70f74ac5bf9f3b263d0ab4e"
+        },
+        "defaultBranch": "main"
+      },
+      "reviewedAt": "2026-12-29T07:40:00+00:00",
+      "method": "catalog_curator_review",
+      "uncertainty": 0.25
+    },
+    {
+      "relation": {
+        "from": "repo:moneypenny",
+        "to": "repo:bureau",
+        "type": "scope_boundary"
+      },
+      "source": {
+        "repository": "heimgewebe/systemkatalog",
+        "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+        "locator": {
+          "kind": "json_pointer",
+          "path": "registry/ecosystem/edges.json",
+          "pointer": "/edges/44",
+          "contentSha256": "d80958c3df695ea5fb012b5db8bc541958fae52fe70f74ac5bf9f3b263d0ab4e"
+        },
+        "defaultBranch": "main"
+      },
+      "reviewedAt": "2026-12-29T07:40:00+00:00",
+      "method": "catalog_curator_review",
+      "uncertainty": 0.25
+    },
+    {
+      "relation": {
+        "from": "repo:moneypenny",
+        "to": "repo:grabowski",
+        "type": "scope_boundary"
+      },
+      "source": {
+        "repository": "heimgewebe/systemkatalog",
+        "commit": "2c4d4635c9407f167c7cb5d1c65eb6e71a70567a",
+        "locator": {
+          "kind": "json_pointer",
+          "path": "registry/ecosystem/edges.json",
+          "pointer": "/edges/45",
+          "contentSha256": "d80958c3df695ea5fb012b5db8bc541958fae52fe70f74ac5bf9f3b263d0ab4e"
+        },
+        "defaultBranch": "main"
+      },
+      "reviewedAt": "2026-12-29T07:40:00+00:00",
+      "method": "catalog_curator_review",
+      "uncertainty": 0.25
     }
   ],
   "doesNotEstablish": [

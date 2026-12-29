@@ -27,6 +27,7 @@ flowchart TD
         repo_labor["Labor<br/>id: repo:labor<br/>repository<br/>lifecycle: active · reviewed: 2026-07-26<br/>bounded prospective experiments, evidence review and proposal-ready learning candidates"]
         repo_leitstand["Leitstand<br/>id: repo:leitstand<br/>repository<br/>lifecycle: archived · reviewed: 2026-11-15<br/>read-only ecosystem observability and status projection"]
         repo_metarepo["Metarepo<br/>id: repo:metarepo<br/>repository<br/>lifecycle: active · reviewed: 2026-08-01<br/>Fleet membership, canonical shared contracts and repository templates"]
+        repo_moneypenny["Moneypenny<br/>id: repo:moneypenny<br/>repository<br/>lifecycle: transition · reviewed: 2026-12-29<br/>planned coordination role over Bureau tasks and Grabowski execution, not yet a productive service and without its own queue, journal or writer"]
         repo_obsidian_bridge["Obsidian Bridge<br/>id: repo:obsidian-bridge<br/>repository<br/>lifecycle: archived · reviewed: 2026-11-15<br/>deterministic CLI and artifact bridge for using Obsidian as a projection and observatory interface"]
         repo_plexer["Plexer<br/>id: repo:plexer<br/>repository<br/>lifecycle: archived · reviewed: 2026-11-15<br/>bounded event delivery and queueing gateway"]
         repo_repoground["RepoGround<br/>id: repo:repoground<br/>repository<br/>lifecycle: active · reviewed: 2026-08-03<br/>verifiable, citable repository context for humans and AI systems under one canonical RepoGround product identity"]
@@ -41,6 +42,7 @@ flowchart TD
     subgraph kind_concept[Konzepte]
         concept_gewebezelle["GewebeZelle<br/>id: concept:gewebezelle<br/>concept<br/>lifecycle: active · reviewed: 2026-11-26<br/>autonomous operational and social domain with local data sovereignty, moderation, rules, infrastructure boundaries and explicit federation relationships"]
         concept_gewebezelle_betreiberrolle["GewebeZell-Betreiberrolle<br/>id: concept:gewebezelle-betreiberrolle<br/>concept<br/>lifecycle: active · reviewed: 2026-11-26<br/>local responsibility for cell infrastructure, moderation, rules, data boundaries and explicitly allowed federation relationships"]
+        concept_heim_pc_host["Heim-PC host<br/>id: concept:heim-pc-host<br/>concept<br/>lifecycle: active · reviewed: 2026-12-29<br/>physical local operator machine, distinct from the heim-pc repository"]
         concept_weltgewebe_federation_planes["commonThing-Föderationsebenen<br/>id: concept:weltgewebe-federation-planes<br/>concept<br/>lifecycle: active · reviewed: 2026-11-26<br/>separation of same-operator infrastructure federation, trusted-neighbour event federation and public domain federation between independent cells"]
         concept_weltgewebe_os["commonThing OS<br/>id: concept:weltgewebe-os<br/>concept<br/>lifecycle: active · reviewed: 2026-11-26<br/>canonical target architecture for a federated, locally sovereign and globally connected societal coordination layer"]
         concept_weltgewebe_platform_target["commonThing-Plattformziel<br/>id: concept:weltgewebe-platform-target<br/>concept<br/>lifecycle: transition · reviewed: 2026-11-26<br/>Kubernetes- and GitOps-based target platform for staging and production while Compose remains a real, bounded development and recovery profile"]
@@ -59,16 +61,17 @@ flowchart TD
     actor_alexander -->|steers / stable| repo_systemkatalog
     concept_gewebezelle -->|operates_on / bounded| concept_weltgewebe_federation_planes
     concept_gewebezelle_betreiberrolle -->|operates_on / stable| concept_gewebezelle
+    concept_heim_pc_host -->|hosts / bounded| repo_heim_pc
     concept_weltgewebe_os -->|provides / stable| concept_gewebezelle
     concept_weltgewebe_os -->|provides / stable| concept_weltgewebe_federation_planes
     concept_weltgewebe_os -->|provides / stable| concept_weltgewebe_platform_target
     repo_bureau -->|delegates_to / stable| repo_grabowski
-    repo_bureau -->|provides / stable| repo_leitstand
+    repo_bureau -->|provides / related| repo_leitstand
     repo_bureau -->|provides / stable| service_heim_pc_chatgpt_dashboard
     repo_chronik -->|evidence_for / bounded| repo_bureau
     repo_chronik -->|learning_input_for / bounded| repo_labor
-    repo_chronik -->|displayed_by / stable| repo_leitstand
-    repo_chronik -->|provides / stable| repo_leitstand
+    repo_chronik -->|displayed_by / related| repo_leitstand
+    repo_chronik -->|provides / related| repo_leitstand
     repo_chronik -->|provides / stable| repo_systemkatalog
     repo_commonthing -->|provides / stable| concept_weltgewebe_os
     repo_commonthing -->|operates_on / stable| service_github
@@ -84,27 +87,29 @@ flowchart TD
     repo_konvergenzregelkreis -->|scope_boundary / stable| repo_bureau
     repo_labor -->|exports_candidate_to / bounded| repo_bureau
     repo_labor -->|provides / stable| repo_systemkatalog
-    repo_leitstand -->|observes / stable| artifact_ecosystem_map
+    repo_leitstand -->|observes / related| artifact_ecosystem_map
     repo_metarepo -->|provides / stable| repo_contracts_mirror
     repo_metarepo -->|provides / stable| repo_systemkatalog
+    repo_moneypenny -->|scope_boundary / related| repo_bureau
+    repo_moneypenny -->|scope_boundary / related| repo_grabowski
     repo_plexer -->|delivers_to / stable| repo_chronik
     repo_repoground -->|provides / stable| repo_systemkatalog
     repo_reposkop -->|observes / stable| repo_systemkatalog
     repo_schauwerk -->|renders / stable| artifact_ecosystem_map
     repo_snippet_engine_control -->|provides / bounded| repo_heim_pc
     repo_systemkatalog -->|owns / stable| artifact_ecosystem_map
-    repo_systemkatalog -->|provides / stable| repo_leitstand
+    repo_systemkatalog -->|provides / related| repo_leitstand
     repo_wgx -->|provides / stable| service_ci
-    service_ci -->|provides / stable| repo_leitstand
-    service_github -->|provides / stable| repo_leitstand
+    service_ci -->|provides / related| repo_leitstand
+    service_github -->|provides / related| repo_leitstand
     service_github -->|validated_by / stable| service_ci
-    service_heim_pc_chatgpt_dashboard -->|scope_boundary / stable| repo_leitstand
+    service_heim_pc_chatgpt_dashboard -->|scope_boundary / related| repo_leitstand
 
     %% Lifecycle is stable catalog semantics, not runtime status.
     classDef lifecycleActive stroke-width:1.5px;
-    class actor_alexander,artifact_ecosystem_map,repo_systemkatalog,repo_bureau,repo_grabowski,repo_commonthing,repo_repoground,repo_reposkop,repo_labor,repo_chronik,repo_schauwerk,repo_infra,repo_device_graph,service_github,service_ci,repo_metarepo,repo_wgx,repo_contracts_mirror,repo_audio,repo_heim_pc,repo_commonworld,repo_konvergenzregelkreis,concept_weltgewebe_os,concept_gewebezelle,concept_weltgewebe_federation_planes,concept_gewebezelle_betreiberrolle,repo_heim_pc_dashboard_chatgpt_app,service_heim_pc_chatgpt_dashboard,repo_grosser_adler lifecycleActive;
+    class actor_alexander,artifact_ecosystem_map,repo_systemkatalog,repo_bureau,repo_grabowski,repo_commonthing,repo_repoground,repo_reposkop,repo_labor,repo_chronik,repo_schauwerk,repo_infra,repo_device_graph,service_github,service_ci,repo_metarepo,repo_wgx,repo_contracts_mirror,repo_audio,repo_heim_pc,repo_commonworld,repo_konvergenzregelkreis,concept_weltgewebe_os,concept_gewebezelle,concept_weltgewebe_federation_planes,concept_gewebezelle_betreiberrolle,repo_heim_pc_dashboard_chatgpt_app,service_heim_pc_chatgpt_dashboard,repo_grosser_adler,concept_heim_pc_host lifecycleActive;
     classDef lifecycleTransition stroke:#fbbf24,stroke-width:3px,stroke-dasharray:6 3;
-    class concept_weltgewebe_platform_target lifecycleTransition;
+    class concept_weltgewebe_platform_target,repo_moneypenny lifecycleTransition;
     classDef lifecycleArchived fill:#1f2937,stroke:#64748b,color:#cbd5e1;
     class repo_alpha_lab,repo_leitstand,repo_plexer,repo_semantAH,repo_obsidian_bridge,repo_snippet_engine_control lifecycleArchived;
 

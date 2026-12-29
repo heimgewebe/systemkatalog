@@ -3,7 +3,7 @@
   "kind": "system_catalog_inventory",
   "owner": "repo:systemkatalog",
   "catalogRole": "canonical_system_inventory",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-29",
   "nodes": [
     {
       "id": "actor:alexander",
@@ -933,6 +933,56 @@
         "evidenceRefs": [
           "registry/ecosystem/source-bindings.v1.json",
           "registry/ecosystem/component-admissions.v1.json"
+        ]
+      }
+    },
+    {
+      "id": "concept:heim-pc-host",
+      "name": "Heim-PC host",
+      "type": "concept",
+      "purpose": "physical local operator machine, distinct from the heim-pc repository",
+      "notResponsibleFor": [
+        "repository truth",
+        "task state",
+        "ecosystem semantics",
+        "live health claims without a current observation"
+      ],
+      "truthOwnership": [],
+      "entrypoints": {
+        "failureDomain": "registry/ecosystem/resilience.v1.json"
+      },
+      "lifecycle": {
+        "state": "active",
+        "reviewedAt": "2026-12-29",
+        "evidenceRefs": [
+          "registry/ecosystem/resilience.v1.json"
+        ]
+      }
+    },
+    {
+      "id": "repo:moneypenny",
+      "name": "Moneypenny",
+      "type": "repository",
+      "purpose": "planned coordination role over Bureau tasks and Grabowski execution, not yet a productive service and without its own queue, journal or writer",
+      "notResponsibleFor": [
+        "its own queue",
+        "its own journal",
+        "its own writer",
+        "task truth",
+        "execution authority",
+        "ecosystem semantics",
+        "reactivating Regie"
+      ],
+      "truthOwnership": [],
+      "entrypoints": {
+        "repository": "https://github.com/heimgewebe/moneypenny",
+        "role": "docs/architecture/moneypenny-role.md"
+      },
+      "lifecycle": {
+        "state": "transition",
+        "reviewedAt": "2026-12-29",
+        "evidenceRefs": [
+          "docs/architecture/moneypenny-role.md"
         ]
       }
     }

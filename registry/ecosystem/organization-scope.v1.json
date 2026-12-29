@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "system_catalog_organization_scope",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-29",
   "source": {
     "provider": "github",
     "organization": "heimgewebe",
-    "observedAt": "2026-12-22T08:25:07Z",
+    "observedAt": "2026-12-29T07:35:00Z",
     "selection": {
       "archived": "include",
       "fork": false
     },
-    "repositoryCount": 36
+    "repositoryCount": 38
   },
   "repositories": [
     {
@@ -19,7 +19,7 @@
       "visibility": "private",
       "classification": "archived_reference",
       "node": "repo:alpha-lab",
-      "reason": "Read-only research repository with reproducible point-in-time evidence and deterministic shadow evaluation. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority."
+      "reason": "Read-only research repository with reproducible point-in-time evidence and deterministic shadow evaluation. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "asr",
@@ -51,7 +51,7 @@
       "visibility": "private",
       "classification": "archived_excluded",
       "node": null,
-      "reason": "Archived on GitHub 2026-11-15; never admitted as a Systemkatalog system. Historical Bubble companion only; no active repository work or Fleet authority."
+      "reason": "Archived on GitHub 2026-11-15; never admitted as a Systemkatalog system. Historical Bubble companion only; no active repository work or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "chronik",
@@ -195,7 +195,7 @@
       "visibility": "public",
       "classification": "archived_reference",
       "node": "repo:leitstand",
-      "reason": "read-only ecosystem observability and status projection. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority."
+      "reason": "read-only ecosystem observability and status projection. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "metarepo",
@@ -204,6 +204,14 @@
       "classification": "catalog",
       "node": "repo:metarepo",
       "reason": "Fleet membership, canonical shared contracts and repository templates"
+    },
+    {
+      "name": "moneypenny",
+      "repository": "heimgewebe/moneypenny",
+      "visibility": "public",
+      "classification": "catalog",
+      "node": "repo:moneypenny",
+      "reason": "Planned coordination role. Not a productive service and not a second queue, journal or writer. Regie is not reactivated by this admission."
     },
     {
       "name": "nabu",
@@ -227,7 +235,7 @@
       "visibility": "public",
       "classification": "archived_reference",
       "node": "repo:obsidian-bridge",
-      "reason": "deterministic CLI and artifact bridge for using Obsidian as a projection and observatory interface. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority."
+      "reason": "deterministic CLI and artifact bridge for using Obsidian as a projection and observatory interface. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "plexer",
@@ -235,7 +243,7 @@
       "visibility": "public",
       "classification": "archived_reference",
       "node": "repo:plexer",
-      "reason": "bounded event delivery and queueing gateway. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority."
+      "reason": "bounded event delivery and queueing gateway. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "recovery-evidence-authority",
@@ -244,6 +252,14 @@
       "classification": "excluded",
       "node": null,
       "reason": "Independent fail-closed recovery evidence authority for Heim-PC NixOS cutover attestations. Not yet admitted as a Systemkatalog system; exclusion records complete GitHub organization scope without granting catalog authority pending explicit component admission and truth-owner modeling."
+    },
+    {
+      "name": "regie",
+      "repository": "heimgewebe/regie",
+      "visibility": "public",
+      "classification": "archived_excluded",
+      "node": null,
+      "reason": "Archived repository of the retired Regie organ. Not readmitted and not an active catalog system. Native Grabowski functions remain outside this organ."
     },
     {
       "name": "repoground",
@@ -275,7 +291,7 @@
       "visibility": "public",
       "classification": "archived_reference",
       "node": "repo:semantAH",
-      "reason": "Semantic index, embeddings and knowledge-graph pipeline. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority."
+      "reason": "Semantic index, embeddings and knowledge-graph pipeline. On GitHub archived 2026-11-15; historical role only, no active execution or Fleet authority. On 2026-12-29 this name is absent from the GitHub organization list; that absence is not a demonstrated deletion."
     },
     {
       "name": "snippet-engine-control",
